@@ -11,7 +11,7 @@ import InterviewHistory from './pages/InterviewHistory'
 import Pricing from './pages/Pricing'
 import InterviewReport from './pages/InterviewReport'
 
-export const ServerUrl  = "https://interview-ai-ai-powered-mock-interview.onrender.com"
+export const ServerUrl  = "https://localhost:8000"
 
 function App() {
 
