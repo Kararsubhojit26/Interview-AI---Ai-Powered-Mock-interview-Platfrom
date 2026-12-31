@@ -213,7 +213,8 @@ Make questions based on the candidate’s role, experience,interviewMode, projec
 
     res.json({
       interviewId: interview._id,
-      creditsLeft: user.credits,
+      credits
+      : user.credits,
       userName: user.name,
       questions: interview.questions
     });
