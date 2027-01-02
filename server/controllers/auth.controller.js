@@ -1,6 +1,11 @@
 import genToken from "../config/token.js"
 import User from "../models/user.model.js"
 
+const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: process.env.NODE_ENV === "production" ? "none" : "lax"
+}
 
 export const googleAuth = async (req,res) => {
     try {
@@ -14,9 +19,7 @@ export const googleAuth = async (req,res) => {
         }
         let token = await genToken(user._id)
         res.cookie("token" , token , {
-            http:true,
-            secure:true,
-            sameSite:"none",
+            ...cookieOptions,
             maxAge:7 * 24 * 60 * 60 * 1000
         })
 
@@ -32,7 +35,7 @@ export const googleAuth = async (req,res) => {
 
 export const logOut = async (req,res) => {
     try {
-        await res.clearCookie("token")
+        res.clearCookie("token", cookieOptions)
         return res.status(200).json({message:"LogOut Successfully"})
     } catch (error) {
          return res.status(500).json({message:`Logout error ${error}`})

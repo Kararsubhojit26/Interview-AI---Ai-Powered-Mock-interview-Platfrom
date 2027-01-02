@@ -1,0 +1,41 @@
+services:
+  - type: web
+    runtime: static
+    name: interview-ai-ai-powered-mock-interview-70bn
+    rootDir: client
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_URL
+        value: https://${{interview-ai-api.host}}
+      - key: VITE_FIREBASE_APIKEY
+        sync: false
+      - key: VITE_RAZORPAY_KEY_ID
+        sync: false
+
+  - type: web
+    runtime: node
+    name: interview-ai-api
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL
+        value: https://${{interview-ai-ai-powered-mock-interview-70bn.host}}
+      - key: MONGODB_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false

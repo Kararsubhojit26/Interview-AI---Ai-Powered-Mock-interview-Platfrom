@@ -188,6 +188,19 @@ npm run dev
 
 Then open **http://localhost:5173** in your browser.
 
+### Deploy to Render
+
+1. In Render, create a Blueprint from this repository and apply the root `render.yaml`.
+   It configures the client as a static site and the API as a Node web service.
+2. Enter the prompted environment values: `VITE_FIREBASE_APIKEY`, `VITE_RAZORPAY_KEY_ID`,
+   `MONGODB_URL`, `OPENROUTER_API_KEY`, `RAZORPAY_KEY_ID`, and `RAZORPAY_KEY_SECRET`.
+   Render generates `JWT_SECRET`; the Blueprint connects the client and API URLs.
+3. Add the deployed client’s `onrender.com` domain to Firebase Authentication’s
+   authorized domains so Google sign-in can complete.
+
+The static site publishes the Vite `dist` build and rewrites client routes to
+`index.html`. The API’s `/health` endpoint is used for Render health checks.
+
 ## 🔗 API Endpoints
 
 | Method | Endpoint | Purpose |
